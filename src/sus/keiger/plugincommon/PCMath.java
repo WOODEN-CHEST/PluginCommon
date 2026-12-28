@@ -179,24 +179,26 @@ public final class PCMath
         return false;
     }
 
+    /**
+     * Measures the distance between the two closest points of two boxes.
+     * An axis on which the boxes overlap adds nothing to it.
+     * @param a The first box.
+     * @param b The second box.
+     * @return The distance in blocks, <code>0</code> if the boxes touch or overlap.
+     */
     public static double GetDistanceBetweenBounds(BoundingBox a, BoundingBox b)
     {
-        if (PCMath.AreBoundsColliding(a, b))
-        {
-            return 0d;
-        }
+        double XDistance = Math.max(0d, Math.max(
+                b.getMinX() - a.getMaxX(),
+                a.getMinX() - b.getMaxX()));
 
-        double XDistance = Math.min(
-                Math.abs(b.getMinX() - a.getMaxX()),
-                Math.abs(a.getMinX() - b.getMaxX()));
+        double YDistance = Math.max(0d, Math.max(
+                b.getMinY() - a.getMaxY(),
+                a.getMinY() - b.getMaxY()));
 
-        double YDistance = Math.min(
-                Math.abs(b.getMinY() - a.getMaxY()),
-                Math.abs(a.getMinY() - b.getMaxY()));
-
-        double ZDistance = Math.min(
-                Math.abs(b.getMinZ() - a.getMaxZ()),
-                Math.abs(a.getMinZ() - b.getMaxZ()));
+        double ZDistance = Math.max(0d, Math.max(
+                b.getMinZ() - a.getMaxZ(),
+                a.getMinZ() - b.getMaxZ()));
 
         return Math.sqrt((XDistance * XDistance) + (YDistance * YDistance) + (ZDistance * ZDistance));
     }
